@@ -1,0 +1,109 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.loading-screen__hex-wrap {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-screen__hex {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.loading-screen__hex--a {
+  stroke: var(--primary-soft);
+  color: var(--primary-soft);
+  animation: hex-spin-a 3.2s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+.loading-screen__hex--b {
+  stroke: var(--accent);
+  color: var(--accent);
+  animation: hex-spin-b 3.2s linear infinite;
+  transform: translate(14px, 14px) scale(0.72);
+  transform-origin: 50% 50%;
+}
+
+@keyframes hex-spin-a {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.04); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes hex-spin-b {
+  0% { transform: translate(14px, 14px) scale(0.72) rotate(0deg); }
+  50% { transform: translate(14px, 14px) scale(0.68) rotate(-180deg); }
+  100% { transform: translate(14px, 14px) scale(0.72) rotate(-360deg); }
+}
+
+.loading-screen__percent {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--text);
+  text-shadow: 0 0 18px rgba(155, 107, 255, 0.7);
+}
+
+.loading-screen__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--primary-soft);
+  text-transform: uppercase;
+}
+
+.loading-screen__cursor {
+  animation: cursor-blink 0.9s steps(1) infinite;
+  color: var(--accent);
+}
+
+@keyframes cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.loading-screen__bar {
+  width: 220px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.loading-screen__bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-screen__hex--a,
+  .loading-screen__hex--b {
+    animation: none;
+  }
+}

@@ -1,0 +1,53 @@
+.ambient-blobs {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-blob {
+  position: absolute;
+  width: 46vw;
+  max-width: 560px;
+  min-width: 320px;
+  aspect-ratio: 1 / 1;
+  background: var(--blob-color);
+  opacity: 0.16;
+  filter: blur(70px);
+  animation: blob-morph 14s ease-in-out infinite, blob-drift 22s ease-in-out infinite;
+  will-change: border-radius, transform;
+}
+
+.ambient-blob--a {
+  top: -10%;
+  left: -8%;
+  animation-delay: 0s, 0s;
+}
+
+.ambient-blob--b {
+  bottom: -14%;
+  right: -8%;
+  opacity: 0.13;
+  animation-duration: 17s, 26s;
+  animation-delay: -4s, -6s;
+}
+
+.ambient-blobs--flip .ambient-blob--a { left: auto; right: -8%; }
+.ambient-blobs--flip .ambient-blob--b { right: auto; left: -8%; }
+
+@keyframes blob-morph {
+  0%, 100% { border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; }
+  25% { border-radius: 58% 42% 40% 60% / 60% 55% 45% 40%; }
+  50% { border-radius: 65% 35% 55% 45% / 40% 60% 40% 60%; }
+  75% { border-radius: 38% 62% 45% 55% / 55% 45% 65% 35%; }
+}
+
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, 5%) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob { animation: none; }
+}

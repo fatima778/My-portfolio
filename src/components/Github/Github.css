@@ -1,0 +1,16 @@
+.section.github {
+  padding-bottom: 60px;
+}
+
+.github__panel {
+  padding: 40px;
+  text-align: center;
+}
+
+.github__graph {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto 28px;
+  border-radius: 12px;
+  filter: saturate(1.2);
+}

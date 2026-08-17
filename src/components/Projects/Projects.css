@@ -1,0 +1,100 @@
+.projects__featured {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.project-row--reverse {
+  direction: rtl;
+}
+.project-row--reverse > * { direction: ltr; }
+
+.project-row__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.project-row__thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-row__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(6, 4, 10, 0.75) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.project-row__glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(300px circle at 30% 30%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%),
+    radial-gradient(260px circle at 80% 80%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%);
+  opacity: 0.7;
+}
+
+.project-row__category {
+  position: relative;
+  z-index: 1;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--surface-border);
+}
+
+.project-row__year { color: var(--primary-soft); font-size: 0.85rem; font-weight: 600; }
+
+.project-row__content h3 { font-size: 1.9rem; margin: 8px 0 8px; }
+
+.project-row__tagline { color: var(--secondary); margin-bottom: 12px; font-weight: 500; }
+
+.project-row__content p { margin-bottom: 14px; }
+
+.project-row__tech {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.project-row__tech li {
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  color: var(--text-muted);
+}
+
+.project-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .project-row, .project-row--reverse { grid-template-columns: 1fr; direction: ltr; }
+}

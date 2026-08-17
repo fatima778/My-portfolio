@@ -1,0 +1,29 @@
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 26px;
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.contact__card:hover { border-color: var(--primary-soft); }
+
+.contact__icon { font-size: 1.6rem; }
+
+.contact__label {
+  font-weight: 700;
+  font-family: var(--font-display);
+  margin-top: 8px;
+}
+
+.contact__value {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

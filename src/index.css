@@ -1,0 +1,156 @@
+:root {
+  --bg: #0b0910;
+  --bg-soft: #120e1a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --primary: #9b6bff;
+  --primary-soft: #b48cff;
+  --secondary: #c9b6ff;
+  --accent: #ff5fb8;
+  --text: #f5f3fa;
+  --text-muted: #9a93ab;
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-strong: rgba(255, 255, 255, 0.08);
+  --radius: 18px;
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --max-width: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Ambient background is handled by the Three.js AmbientScene (fixed,
+   z-index -5) mounted once in App.jsx — keeping this second CSS gradient
+   layer created a visible "double background" seam, so it's removed. */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+p { margin: 0; color: var(--text-muted); line-height: 1.7; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; }
+
+img { max-width: 100%; display: block; }
+
+.section {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 120px 24px;
+  scroll-margin-top: 100px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-soft);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.section-heading {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 18px;
+}
+
+.section-sub {
+  max-width: 620px;
+  font-size: 1.05rem;
+  margin-bottom: 56px;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  left: -60%;
+  top: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.btn:hover { transform: translateY(-2px); }
+.btn:hover::after { left: 130%; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  border: none;
+  box-shadow: 0 10px 30px -10px rgba(155, 107, 255, 0.6);
+}
+
+.btn-primary:hover { box-shadow: 0 14px 36px -8px rgba(255, 95, 184, 0.55); }
+
+.btn-ghost {
+  background: var(--glass);
+  color: var(--text);
+}
+
+.btn-ghost:hover { border-color: var(--primary-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--surface-border); border-radius: 10px; }
+
+@media (max-width: 640px) {
+  .section { padding: 80px 20px; }
+  .section-sub { margin-bottom: 40px; }
+  .btn { padding: 12px 20px; font-size: 0.9rem; }
+}
+
+@media (max-width: 380px) {
+  .section { padding: 64px 16px; }
+}

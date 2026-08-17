@@ -1,0 +1,126 @@
+.floating-morph {
+  position: fixed;
+  right: 26px;
+  bottom: 26px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+}
+
+.floating-morph__toggle {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  background: var(--bg-soft);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.floating-morph__toggle:hover {
+  color: var(--text);
+  border-color: var(--morph-color, var(--primary-soft));
+}
+
+.floating-morph__line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--morph-color, var(--primary-soft)));
+  opacity: 0.7;
+}
+
+.floating-morph__badge {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 26px -6px var(--morph-color, var(--primary-soft));
+  animation: floating-morph-bob 4s ease-in-out infinite;
+  transform-style: preserve-3d;
+  perspective: 400px;
+  overflow: hidden;
+}
+
+.floating-morph__badge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.25) 48%, transparent 65%);
+  animation: floating-morph-sheen 3.4s linear infinite;
+  pointer-events: none;
+}
+
+.floating-morph__svg {
+  width: 44px;
+  height: 44px;
+  animation: floating-morph-spin 7s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.floating-morph__ring {
+  fill: none;
+  stroke: var(--surface-border);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.floating-morph__label {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--morph-color, var(--text));
+  white-space: nowrap;
+}
+
+.floating-morph--collapsed .floating-morph__line,
+.floating-morph--collapsed .floating-morph__badge {
+  display: none;
+}
+
+@keyframes floating-morph-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floating-morph-spin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+@keyframes floating-morph-sheen {
+  0% { transform: translateX(-60%) rotate(0deg); }
+  100% { transform: translateX(60%) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-morph__badge,
+  .floating-morph__svg,
+  .floating-morph__badge::before { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .floating-morph { right: 16px; bottom: 16px; }
+  .floating-morph__badge { width: 58px; height: 58px; }
+  .floating-morph__svg { width: 34px; height: 34px; }
+  .floating-morph__line { width: 20px; }
+}

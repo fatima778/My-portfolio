@@ -1,0 +1,88 @@
+.about {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.about__fact {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.about__fact-num {
+  color: var(--primary-soft);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.about__card {
+  position: relative;
+  padding: 40px 32px;
+  overflow: hidden;
+  max-width: 360px;
+  justify-self: center;
+}
+
+.about__card-glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(155, 107, 255, 0.5), transparent 70%);
+  filter: blur(10px);
+}
+
+.about__card-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--primary-soft);
+  margin-bottom: 14px;
+}
+
+.about__card h3 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.about__card-role {
+  color: var(--secondary);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.about__card-loc {
+  margin-bottom: 22px;
+}
+
+.about__card-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about__card-stack span {
+  font-size: 0.78rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border);
+  color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .about { grid-template-columns: 1fr; }
+  .about__card { justify-self: stretch; max-width: none; }
+}
