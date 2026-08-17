@@ -70,37 +70,39 @@
 .navbar__burger {
   display: none;
   position: relative;
-  width: 26px;
-  height: 20px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
   padding: 0;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .navbar__burger span {
   position: absolute;
-  left: 0;
-  width: 100%;
+  left: 9px;
+  width: 26px;
   height: 2px;
   border-radius: 2px;
   background: var(--text);
   transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
 }
 
-.navbar__burger span:nth-child(1) { top: 0; }
-.navbar__burger span:nth-child(2) { top: 9px; }
-.navbar__burger span:nth-child(3) { top: 18px; }
+.navbar__burger span:nth-child(1) { top: 15px; }
+.navbar__burger span:nth-child(2) { top: 22px; }
+.navbar__burger span:nth-child(3) { top: 29px; }
 
 .navbar__burger--open span:nth-child(1) {
-  top: 9px;
+  top: 22px;
   transform: rotate(45deg);
 }
 .navbar__burger--open span:nth-child(2) {
   opacity: 0;
 }
 .navbar__burger--open span:nth-child(3) {
-  top: 9px;
+  top: 22px;
   transform: rotate(-45deg);
 }
 
@@ -130,6 +132,7 @@
     font-size: 1rem;
     color: var(--text-muted);
     border-bottom: 1px solid var(--surface-border);
+    touch-action: manipulation;
   }
   .navbar__mobile a:last-of-type { border-bottom: none; }
   .navbar__mobile .btn { margin-top: 8px; justify-content: center; border-bottom: none; }

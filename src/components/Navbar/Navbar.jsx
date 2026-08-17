@@ -22,14 +22,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the mobile menu is open
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   return (
     <header className={`navbar glass ${scrolled ? "navbar--scrolled" : ""}`}>
       <div className="navbar__inner">
@@ -50,6 +42,7 @@ export default function Navbar() {
         </a>
 
         <button
+          type="button"
           className={`navbar__burger ${open ? "navbar__burger--open" : ""}`}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
