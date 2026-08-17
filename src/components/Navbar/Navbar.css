@@ -6,10 +6,12 @@
   width: min(1180px, calc(100% - 32px));
   z-index: 100;
   border-radius: 999px;
+  background: rgba(10, 7, 15, 0.55) !important;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .navbar--scrolled {
+  background: rgba(10, 7, 15, 0.85) !important;
   box-shadow: 0 10px 40px -20px rgba(0, 0, 0, 0.6);
 }
 
@@ -107,6 +109,10 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  background: rgba(10, 7, 15, 0.98) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
 @media (max-width: 860px) {

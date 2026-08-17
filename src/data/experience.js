@@ -15,18 +15,11 @@ export const education = [
 
 export const experience = [
   {
-    period: "Jan 2024 → Jan 2025",
-    title: "Sales & Outreach Intern",
-    org: "KlipArt Digital · Karachi, Pakistan",
-    description:
-      "Managed the company's Freelancer.com profile, writing targeted proposals that improved the bid-to-response rate, and built client communication and project-scoping skills in a fast-paced agency.",
-  },
-  {
     period: "Jul 2026 → Present",
-    title: "Full Stack Developer Intern",
-    org: "Khizex · Lahore, Punjab, Pakistan (Remote)",
+    title: "Web Developer Intern",
+    org: "CodeCelix · NASTP, Rawalpindi, Punjab (Remote)",
     description:
-      "Built Khizex Grocery, a production-style full-stack e-commerce platform, with real-time Socket.IO sync and a concurrency-safe checkout using atomic MongoDB stock decrements.",
+      "Part of a team building an AI-powered healthcare platform. Owned the Doctors & Appointments module — doctor search, profile pages, and a booking flow with date/time-slot validation.",
   },
   {
     period: "Jul 2026 → Present",
@@ -36,10 +29,17 @@ export const experience = [
       "Contributing to real-world backend projects — building and maintaining APIs and databases with Node.js and Express.js.",
   },
   {
-    period: "Jul 2026 → Present",
-    title: "Web Developer Intern",
-    org: "CodeCelix · NASTP, Rawalpindi, Punjab (Remote)",
+    period: "Jul 2026 → Aug 2026",
+    title: "Full Stack Developer Intern",
+    org: "Khizex · Lahore, Punjab, Pakistan (Remote)",
     description:
-      "Part of a team building an AI-powered healthcare platform. Owned the Doctors & Appointments module — doctor search, profile pages, and a booking flow with date/time-slot validation.",
+      "Built Khizex Grocery, a production-style full-stack e-commerce platform, with real-time Socket.IO sync and a concurrency-safe checkout using atomic MongoDB stock decrements.",
+  },
+  {
+    period: "Jan 2024 → Jan 2025",
+    title: "Sales & Outreach Intern",
+    org: "KlipArt Digital · Karachi, Pakistan",
+    description:
+      "Managed the company's Freelancer.com profile, writing targeted proposals that improved the bid-to-response rate, and built client communication and project-scoping skills in a fast-paced agency.",
   },
 ];
